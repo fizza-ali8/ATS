@@ -1,11 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeftIcon, MapPinIcon, ClockIcon, StarIcon, MailIcon, PhoneIcon, DownloadIcon, PlayIcon, FileIcon } from '../components/Icons';
+import Toast from '../components/Toast';
 import './CandidateDetail.css';
 
 const CandidateDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [showMessageModal, setShowMessageModal] = useState(false);
+  const [messageText, setMessageText] = useState('');
+  const [toast, setToast] = useState(null);
 
   // Mock candidate data
   const candidate = {
@@ -23,6 +27,42 @@ const CandidateDetail = () => {
     skills: ['English Speaking', 'Tour Management', 'Customer Service', 'Local Knowledge'],
     education: 'Bachelor in Tourism Management',
     languages: ['English', 'Urdu', 'Burushaski'],
+  };
+
+  const handleMoveToInterview = () => {
+    setToast({ message: `${candidate.name} moved to Interview stage`, type: 'success' });
+    // In a real app, this would update the backend
+  };
+
+  const handleSendMessage = () => {
+    setMessageText('');
+    setShowMessageModal(true);
+  };
+
+  const handleSubmitMessage = () => {
+    if (messageText.trim()) {
+      setToast({ message: `Message sent to ${candidate.name}`, type: 'success' });
+      setShowMessageModal(false);
+      setMessageText('');
+    }
+  };
+
+  const handleDownload = (type) => {
+    // Simulate file download
+    const fileName = type === 'video' ? 'video-introduction.mp4' : 'resume.pdf';
+    const content = type === 'video' ? 'Video file content' : 'Resume file content';
+    const blob = new Blob([content], { type: type === 'video' ? 'video/mp4' : 'application/pdf' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    a.click();
+    window.URL.revokeObjectURL(url);
+    setToast({ message: `${fileName} downloaded`, type: 'info' });
+  };
+
+  const handlePlayVideo = () => {
+    setToast({ message: 'Video preview would open here.', type: 'info' });
   };
 
   return (
@@ -53,8 +93,8 @@ const CandidateDetail = () => {
           </div>
         </div>
         <div className="profile-actions">
-          <button className="action-btn primary">Move to Interview</button>
-          <button className="action-btn secondary">Send Message</button>
+          <button className="action-btn primary" onClick={handleMoveToInterview}>Move to Interview</button>
+          <button className="action-btn secondary" onClick={handleSendMessage}>Send Message</button>
         </div>
       </div>
 
@@ -111,14 +151,14 @@ const CandidateDetail = () => {
             <div className="media-items">
               {candidate.hasVideo && (
                 <div className="media-item video">
-                  <div className="media-icon">
+                  <div className="media-icon" onClick={handlePlayVideo} style={{ cursor: 'pointer' }}>
                     <PlayIcon size={24} />
                   </div>
                   <div className="media-info">
                     <p>Video Introduction</p>
                     <span>MP4 • 2.5 MB</span>
                   </div>
-                  <button className="media-action">
+                  <button className="media-action" onClick={() => handleDownload('video')} title="Download Video">
                     <DownloadIcon size={16} />
                   </button>
                 </div>
@@ -131,7 +171,7 @@ const CandidateDetail = () => {
                   <p>Resume/CV</p>
                   <span>PDF • 245 KB</span>
                 </div>
-                <button className="media-action">
+                <button className="media-action" onClick={() => handleDownload('resume')} title="Download Resume">
                   <DownloadIcon size={16} />
                 </button>
               </div>
@@ -186,6 +226,42 @@ const CandidateDetail = () => {
           </div>
         </div>
       </div>
+
+      {showMessageModal && (
+        <div className="modal-overlay" onClick={() => setShowMessageModal(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h3>Send Message to {candidate.name}</h3>
+              <button className="modal-close" onClick={() => setShowMessageModal(false)}>×</button>
+            </div>
+            <div className="form-group">
+              <label>Message</label>
+              <textarea
+                rows="6"
+                value={messageText}
+                onChange={(e) => setMessageText(e.target.value)}
+                placeholder="Enter your message here..."
+                style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '2px solid rgba(93, 78, 55, 0.2)', fontFamily: 'inherit' }}
+              />
+            </div>
+            <div className="modal-actions">
+              <button className="btn-secondary" onClick={() => {
+                setShowMessageModal(false);
+                setMessageText('');
+              }}>Cancel</button>
+              <button className="btn-primary" onClick={handleSubmitMessage}>Send Message</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {toast?.message && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
+      )}
     </div>
   );
 };

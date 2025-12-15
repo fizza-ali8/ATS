@@ -1,0 +1,257 @@
+.communication-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+.communication-modal {
+  background: #F5F1E8;
+  border-radius: 20px;
+  padding: 30px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(42, 31, 21, 0.2);
+  animation: slideIn 0.3s ease-out;
+}
+
+.communication-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid rgba(42, 31, 21, 0.1);
+}
+
+.communication-modal-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #2A1F15;
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  font-size: 32px;
+  color: #2A1F15;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.modal-close-btn:hover {
+  background: rgba(42, 31, 21, 0.1);
+}
+
+.template-selector {
+  margin-bottom: 20px;
+}
+
+.template-selector label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #2A1F15;
+}
+
+.template-selector select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid rgba(42, 31, 21, 0.2);
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+}
+
+.form-field {
+  margin-bottom: 20px;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #2A1F15;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid rgba(42, 31, 21, 0.2);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: white;
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: #D9D1C0;
+  box-shadow: 0 0 0 3px rgba(217, 209, 192, 0.2);
+}
+
+.communication-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 2px solid rgba(42, 31, 21, 0.1);
+}
+
+.share-options {
+  padding: 10px 0;
+}
+
+.share-options h4 {
+  margin-bottom: 20px;
+  color: #2A1F15;
+  font-size: 18px;
+}
+
+.share-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+  border: 2px solid rgba(42, 31, 21, 0.2);
+  border-radius: 12px;
+  background: white;
+  color: #2A1F15;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.share-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(42, 31, 21, 0.15);
+}
+
+.share-btn.linkedin {
+  border-color: #0077b5;
+  color: #0077b5;
+}
+
+.share-btn.linkedin:hover {
+  background: #0077b5;
+  color: white;
+}
+
+.share-btn.facebook {
+  border-color: #1877f2;
+  color: #1877f2;
+}
+
+.share-btn.facebook:hover {
+  background: #1877f2;
+  color: white;
+}
+
+.share-btn.whatsapp {
+  border-color: #25d366;
+  color: #25d366;
+}
+
+.share-btn.whatsapp:hover {
+  background: #25d366;
+  color: white;
+}
+
+.share-btn.twitter {
+  border-color: #1da1f2;
+  color: #1da1f2;
+}
+
+.share-btn.twitter:hover {
+  background: #1da1f2;
+  color: white;
+}
+
+.copy-link-section {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 2px solid rgba(42, 31, 21, 0.1);
+}
+
+.copy-link-section h4 {
+  margin-bottom: 15px;
+  color: #2A1F15;
+  font-size: 16px;
+}
+
+.copy-link-input {
+  display: flex;
+  gap: 10px;
+}
+
+.copy-link-input input {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid rgba(42, 31, 21, 0.2);
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+}
+
+.copy-link-input button {
+  padding: 12px 24px;
+  background: #E8E3D5;
+  color: #2A1F15;
+  border: 1px solid rgba(42, 31, 21, 0.2);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.copy-link-input button:hover {
+  background: #D4CDB8;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

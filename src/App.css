@@ -1,24 +1,63 @@
 :root {
-  --primary-dark: #313647;
-  --primary-teal: #435663;
-  --primary-sage: #A3B087;
-  --primary-cream: #FFF8D4;
-  --primary-gradient: linear-gradient(135deg, #313647 0%, #435663 100%);
-  --secondary-gradient: linear-gradient(135deg, #435663 0%, #A3B087 100%);
-  --accent-gradient: linear-gradient(135deg, #A3B087 0%, #FFF8D4 100%);
-  --full-gradient: linear-gradient(135deg, #313647 0%, #435663 50%, #A3B087 100%);
-  --text-light: #ffffff;
-  --text-dark: #313647;
-  --text-muted: #718096;
-  --bg-light: rgba(255, 255, 255, 0.95);
-  --bg-glass: rgba(255, 255, 255, 0.25);
-  --bg-glass-strong: rgba(255, 255, 255, 0.9);
-  --bg-cream: rgba(255, 248, 212, 0.2);
-  --border-color: rgba(49, 54, 71, 0.15);
-  --shadow-sm: 0 2px 8px rgba(49, 54, 71, 0.1);
-  --shadow-md: 0 4px 16px rgba(49, 54, 71, 0.15);
-  --shadow-lg: 0 8px 32px rgba(49, 54, 71, 0.2);
-  --shadow-xl: 0 12px 48px rgba(49, 54, 71, 0.25);
+  /* Exact Color Theme from Image - Tan/Beige/Brown (NO GREEN) */
+  /* Light Beige Backgrounds */
+  --beige-light: #F5F1E8;
+  --beige-bg: #FAF8F3;
+  --beige-card: #F9F7F3;
+  
+  /* Medium Tan - For inputs, buttons, cards */
+  --tan-medium: #E8E3D5;
+  --tan-light: #F0ECE0;
+  --tan-dark: #D4CDB8;
+  
+  /* Darker Tan - For headers/footers */
+  --tan-darker: #D9D1C0;
+  --tan-darkest: #C9C0AD;
+  
+  /* Dark Brown - Text */
+  --dark-brown: #2A1F15;
+  --dark-brown-light: #3D2F1F;
+  --brown-medium: #4A3A2A;
+  
+  /* White for text on dark backgrounds */
+  --white: #FFFFFF;
+  
+  /* Legacy variables for compatibility */
+  --primary-brown: #2A1F15;
+  --primary-brown-light: #3D2F1F;
+  --secondary-brown: #4A3A2A;
+  --light-brown: #5D4E37;
+  --cream-bg: #FAF8F3;
+  --cream-light: #F5F1E8;
+  --cream-card: #F9F7F3;
+  --beige: #E8E3D5;
+  
+  --primary-dark: #2A1F15;
+  --primary-teal: #3D2F1F;
+  --primary-sage: #4A3A2A;
+  --primary-cream: #F9F7F3;
+  
+  /* Gradients using tan/brown */
+  --primary-gradient: linear-gradient(135deg, #D9D1C0 0%, #C9C0AD 100%);
+  --secondary-gradient: linear-gradient(135deg, #E8E3D5 0%, #D4CDB8 100%);
+  --accent-gradient: linear-gradient(135deg, #E8E3D5 0%, #D9D1C0 100%);
+  --full-gradient: linear-gradient(135deg, #D9D1C0 0%, #C9C0AD 50%, #2A1F15 100%);
+  
+  --text-light: #FFFFFF;
+  --text-dark: #2A1F15;
+  --text-dark-light: #3D2F1F;
+  --text-muted: #4A3A2A;
+  
+  --bg-light: #FAF8F3;
+  --bg-glass: rgba(245, 241, 232, 0.8);
+  --bg-glass-strong: rgba(245, 241, 232, 0.95);
+  --bg-cream: rgba(249, 247, 243, 0.9);
+  --border-color: rgba(42, 31, 21, 0.15);
+  
+  --shadow-sm: 0 2px 8px rgba(42, 31, 21, 0.08);
+  --shadow-md: 0 4px 16px rgba(42, 31, 21, 0.12);
+  --shadow-lg: 0 8px 32px rgba(42, 31, 21, 0.15);
+  --shadow-xl: 0 12px 48px rgba(42, 31, 21, 0.2);
 }
 
 .app {

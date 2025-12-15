@@ -1,0 +1,61 @@
+/* Consistent Action Buttons Styles */
+.action-buttons-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.action-view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid rgba(42, 31, 21, 0.2);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #2A1F15;
+  padding: 0;
+  text-decoration: none;
+}
+
+.action-view:hover {
+  background: #E8E3D5;
+  border-color: rgba(42, 31, 21, 0.3);
+  transform: translateY(-1px);
+  color: #2A1F15;
+}
+
+.action-view svg {
+  width: 16px;
+  height: 16px;
+}
+
+.action-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid rgba(42, 31, 21, 0.2);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #2A1F15;
+  padding: 0;
+}
+
+.action-icon-btn:hover {
+  background: #E8E3D5;
+  border-color: rgba(42, 31, 21, 0.3);
+  transform: translateY(-1px);
+}
+
+.action-icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+

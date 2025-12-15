@@ -15,11 +15,11 @@
   font-size: 32px;
   font-weight: 800;
   letter-spacing: -1px;
-  color: #ffffff;
+  color: #3D2F1F;
 }
 
 .candidates-filters {
-  background: #b5b5b5;
+  background: #F5F1E8;
   padding: 25px;
   border-radius: 18px;
   margin-bottom: 25px;
@@ -27,7 +27,7 @@
   gap: 20px;
   align-items: center;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(42, 31, 21, 0.1);
 }
 
 .search-box {
@@ -60,9 +60,9 @@
 
 .search-input:focus {
   outline: none;
-  border-color: var(--primary-dark);
+  border-color: #D9D1C0;
   background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(49, 54, 71, 0.1);
+  box-shadow: 0 0 0 4px rgba(93, 78, 55, 0.1);
 }
 
 .filter-group {
@@ -77,7 +77,8 @@
   font-weight: 500;
 }
 
-.filter-select {
+.filter-select,
+.filter-input {
   padding: 12px 16px;
   border: 2px solid rgba(0, 0, 0, 0.1);
   border-radius: 12px;
@@ -86,21 +87,27 @@
   cursor: pointer;
   transition: all 0.3s ease;
   font-weight: 500;
+  min-width: 150px;
 }
 
-.filter-select:focus {
+.filter-input {
+  cursor: text;
+}
+
+.filter-select:focus,
+.filter-input:focus {
   outline: none;
-  border-color: var(--primary-dark);
+  border-color: #D9D1C0;
   background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(49, 54, 71, 0.1);
+  box-shadow: 0 0 0 4px rgba(93, 78, 55, 0.1);
 }
 
 .candidates-table-wrapper {
-  background: #b5b5b5;
+  background: #F5F1E8;
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(42, 31, 21, 0.1);
 }
 
 .candidates-table {
@@ -109,8 +116,8 @@
 }
 
 .candidates-table thead {
-  background: var(--primary-gradient);
-  color: white;
+  background: #E8E3D5;
+  color: #2A1F15;
 }
 
 .candidates-table th {
@@ -149,8 +156,8 @@
   width: 45px;
   height: 45px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #313647 0%, #435663 100%);
-  color: white;
+  background: #E8E3D5;
+  color: #2A1F15;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -163,7 +170,7 @@
 
 .candidate-name-cell {
   font-weight: 600;
-  color: var(--primary-dark);
+  color: #2A1F15;
   margin-bottom: 4px;
 }
 
@@ -180,7 +187,7 @@
   display: inline-block;
   padding: 6px 12px;
   border-radius: 12px;
-  color: white;
+  color: #2A1F15;
   font-size: 12px;
   font-weight: 600;
 }
@@ -193,7 +200,7 @@
 
 .score-value {
   font-weight: 600;
-  color: var(--primary-dark);
+  color: #2A1F15;
   min-width: 30px;
 }
 
@@ -208,20 +215,20 @@
 
 .score-fill {
   height: 100%;
-  background: linear-gradient(90deg, #A3B087, #435663);
+  background: #D4CDB8;
   border-radius: 4px;
   transition: width 0.3s;
 }
 
 .view-link {
-  color: var(--primary-dark);
+  color: #2A1F15;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s;
 }
 
 .view-link:hover {
-  color: var(--primary-sage);
+  color: var(--secondary-brown);
 }
 
 .candidates-pagination {
@@ -236,8 +243,8 @@
   padding: 10px 20px;
   background: var(--bg-glass-strong);
   backdrop-filter: blur(10px);
-  color: var(--primary-dark);
-  border: 2px solid var(--primary-dark);
+  color: #2A1F15;
+  border: 2px solid var(--primary-brown);
   border-radius: 12px;
   cursor: pointer;
   font-weight: 600;
@@ -247,8 +254,8 @@
 }
 
 .page-btn:hover:not(:disabled) {
-  background: var(--primary-gradient);
-  color: white;
+  background: #E8E3D5;
+  color: #2A1F15;
   border-color: transparent;
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
@@ -316,4 +323,145 @@
     padding: 8px 16px;
     font-size: 12px;
   }
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: #F5F1E8;
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid rgba(42, 31, 21, 0.1);
+}
+
+.modal-header h3 {
+  font-size: 24px;
+  color: #3D2F1F;
+  font-weight: 800;
+  margin: 0;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 32px;
+  color: #3D2F1F;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.modal-close:hover {
+  background: rgba(93, 78, 55, 0.1);
+}
+
+.modal-content .form-group {
+  margin-bottom: 20px;
+}
+
+.modal-content .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #3D2F1F;
+  font-size: 14px;
+}
+
+.modal-content .form-group input,
+.modal-content .form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid rgba(42, 31, 21, 0.1);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: white;
+  transition: border-color 0.3s;
+}
+
+.modal-content .form-group input:focus,
+.modal-content .form-group select:focus {
+  outline: none;
+  border-color: #D9D1C0;
+}
+
+.modal-content .form-group input[type="checkbox"] {
+  width: auto;
+  margin-right: 8px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 2px solid rgba(93, 78, 55, 0.1);
+}
+
+.modal-actions .btn-primary,
+.modal-actions .btn-secondary {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+}
+
+.modal-actions .btn-primary {
+  background: #E8E3D5;
+  color: #2A1F15;
+  border: 1px solid rgba(42, 31, 21, 0.2);
+}
+
+.modal-actions .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(42, 31, 21, 0.15);
+  background: #E0D9C8;
+}
+
+.modal-actions .btn-secondary {
+  background: #F5F1E8;
+  color: #2A1F15;
+  border: 2px solid #D9D1C0;
+}
+
+.modal-actions .btn-secondary:hover {
+  background: #E8E3D5;
+  color: #2A1F15;
 }

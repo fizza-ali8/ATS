@@ -4,8 +4,8 @@
 }
 
 .portal-header {
-  background: linear-gradient(135deg, #313647 0%, #435663 100%);
-  color: white;
+  background: #D9D1C0;
+  color: #2A1F15;
   padding: 20px 40px;
   margin: -35px -35px 30px -35px;
   display: flex;
@@ -15,23 +15,66 @@
   border-radius: 0;
 }
 
+.portal-header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.portal-btn {
+  padding: 10px 20px;
+  background: #E8E3D5;
+  color: #2A1F15;
+  border: 1px solid rgba(42, 31, 21, 0.2);
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+  font-size: 14px;
+}
+
+.portal-btn:hover {
+  background: #D4CDB8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.login-btn {
+  background: #2A1F15;
+  color: #F5F1E8;
+}
+
+.login-btn:hover {
+  background: #3D2F1F;
+}
+
+.logout-btn {
+  background: rgba(220, 53, 69, 0.1);
+  color: #dc3545;
+  border-color: rgba(220, 53, 69, 0.3);
+}
+
+.logout-btn:hover {
+  background: rgba(220, 53, 69, 0.2);
+}
+
 .portal-logo h1 {
   font-size: 28px;
   margin-bottom: 4px;
-  color: white;
+  color: #2A1F15;
   font-weight: 800;
 }
 
 .portal-logo p {
   font-size: 14px;
   opacity: 0.9;
-  color: #A3B087;
+  color: #3D2F1F;
 }
 
 .lang-toggle-portal {
   padding: 10px 20px;
-  background: linear-gradient(135deg, #A3B087 0%, #435663 100%);
-  color: white;
+  background: #D4CDB8;
+  color: #2A1F15;
   border: none;
   border-radius: 10px;
   cursor: pointer;
@@ -54,7 +97,7 @@
 
 .portal-hero h2 {
   font-size: 42px;
-  color: #ffffff;
+  color: #3D2F1F;
   font-weight: 800;
   margin-bottom: 16px;
 }
@@ -74,7 +117,7 @@
 }
 
 .job-card {
-  background: white;
+  background: #F5F1E8;
   border-radius: 12px;
   padding: 25px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -99,14 +142,14 @@
 
 .job-card-header h3 {
   font-size: 22px;
-  color: #ffffff;
+  color: #3D2F1F;
   font-weight: 800;
 }
 
 .job-type {
   padding: 4px 12px;
-  background-color: rgba(198, 152, 159, 0.1);
-  color: var(--primary-rose);
+  background-color: rgba(232, 227, 213, 0.3);
+  color: #2A1F15;
   border-radius: 12px;
   font-size: 12px;
   font-weight: 600;
@@ -140,9 +183,9 @@
 .btn-apply {
   flex: 1;
   padding: 12px;
-  background-color: var(--primary-navy);
-  color: white;
-  border: none;
+  background: #E8E3D5;
+  color: #2A1F15;
+  border: 1px solid rgba(42, 31, 21, 0.2);
   border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
@@ -150,14 +193,15 @@
 }
 
 .btn-apply:hover {
-  background-color: var(--primary-dark);
+  background: #D4CDB8;
+  border-color: rgba(42, 31, 21, 0.3);
 }
 
 .btn-share {
   padding: 12px 20px;
-  background-color: var(--bg-light);
-  color: var(--primary-navy);
-  border: 2px solid var(--primary-navy);
+  background-color: #F5F1E8;
+  color: #2A1F15;
+  border: 1px solid rgba(42, 31, 21, 0.2);
   border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
@@ -165,8 +209,9 @@
 }
 
 .btn-share:hover {
-  background-color: var(--primary-navy);
-  color: white;
+  background: #E8E3D5;
+  color: #2A1F15;
+  border-color: rgba(42, 31, 21, 0.3);
 }
 
 .application-form-container {
@@ -176,7 +221,7 @@
 }
 
 .application-form {
-  background: white;
+  background: #F5F1E8;
   border-radius: 12px;
   padding: 40px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
@@ -193,7 +238,7 @@
 
 .form-header h2 {
   font-size: 28px;
-  color: #ffffff;
+  color: #3D2F1F;
   font-weight: 800;
 }
 
@@ -222,11 +267,11 @@
 
 .form-section h3 {
   font-size: 18px;
-  color: #ffffff;
+  color: #3D2F1F;
   margin-bottom: 20px;
   font-weight: 800;
   padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(93, 78, 55, 0.2);
 }
 
 .form-row {
@@ -263,7 +308,7 @@
 .form-field select:focus,
 .form-field textarea:focus {
   outline: none;
-  border-color: var(--primary-navy);
+  border-color: #D9D1C0;
 }
 
 .upload-area {
@@ -280,16 +325,16 @@
 }
 
 .upload-box:hover {
-  border-color: var(--primary-navy);
-  background-color: rgba(0, 56, 105, 0.02);
+  border-color: #D9D1C0;
+  background-color: rgba(232, 227, 213, 0.1);
 }
 
 .upload-box.video-upload {
-  border-color: var(--primary-rose);
+  border-color: #D4CDB8;
 }
 
 .upload-box.video-upload:hover {
-  background-color: rgba(198, 152, 159, 0.05);
+  background-color: rgba(232, 227, 213, 0.2);
 }
 
 .upload-icon {
@@ -306,8 +351,8 @@
 
 .upload-btn {
   padding: 10px 24px;
-  background-color: var(--primary-navy);
-  color: white;
+  background: #E8E3D5;
+  color: #2A1F15;
   border: none;
   border-radius: 6px;
   font-weight: 500;
@@ -316,7 +361,7 @@
 }
 
 .upload-btn:hover {
-  background-color: var(--primary-dark);
+  background: #D4CDB8;
 }
 
 .form-actions-portal {
@@ -330,9 +375,9 @@
 
 .btn-cancel {
   padding: 12px 24px;
-  background-color: white;
-  color: var(--primary-navy);
-  border: 2px solid var(--primary-navy);
+  background-color: #F9F7F3;
+  color: #2A1F15;
+  border: 2px solid var(--primary-brown);
   border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
@@ -340,14 +385,14 @@
 }
 
 .btn-cancel:hover {
-  background-color: var(--primary-navy);
-  color: white;
+  background: #E8E3D5;
+  color: #2A1F15;
 }
 
 .btn-submit {
   padding: 12px 24px;
-  background-color: var(--primary-navy);
-  color: white;
+  background: #E8E3D5;
+  color: #2A1F15;
   border: none;
   border-radius: 8px;
   font-weight: 600;
@@ -356,7 +401,7 @@
 }
 
 .btn-submit:hover {
-  background-color: var(--primary-dark);
+  background: #D4CDB8;
 }
 
 /* Responsive Design */
@@ -406,4 +451,71 @@
   .application-form {
     padding: 15px;
   }
+}
+
+.application-tracking {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #F5F1E8;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(42, 31, 21, 0.1);
+}
+
+.tracking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid rgba(42, 31, 21, 0.1);
+}
+
+.tracking-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2A1F15;
+}
+
+.applications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.application-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(42, 31, 21, 0.1);
+  transition: all 0.3s;
+}
+
+.application-card:hover {
+  box-shadow: 0 4px 12px rgba(42, 31, 21, 0.1);
+  transform: translateY(-2px);
+}
+
+.app-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.app-card-header h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2A1F15;
+}
+
+.app-card-body p {
+  margin: 8px 0;
+  color: #4A3A2A;
+  font-size: 14px;
+}
+
+.login-modal {
+  max-width: 400px;
 }

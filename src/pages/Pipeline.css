@@ -1,6 +1,10 @@
 .pipeline-page {
+  width: 100%;
   max-width: 100%;
-  overflow-x: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .pipeline-header {
@@ -8,31 +12,49 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 25px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(245, 241, 232, 0.98);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 15px 0;
+  margin: -15px 0 25px 0;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(42, 31, 21, 0.05);
 }
 
 .pipeline-header h2 {
   font-size: 32px;
   font-weight: 800;
   letter-spacing: -1px;
-  color: #ffffff;
+  color: #2A1F15;
+  flex: 1;
+  min-width: 0;
 }
 
 .pipeline-actions {
   display: flex;
   gap: 12px;
+  flex-shrink: 0;
+  margin-left: auto;
+  position: relative;
+  z-index: 51;
 }
 
 .btn-primary {
   padding: 12px 24px;
-  background: linear-gradient(135deg, #313647 0%, #435663 100%);
-  color: white;
-  border: none;
+  background: #E8E3D5;
+  color: #2A1F15;
+  border: 1px solid rgba(42, 31, 21, 0.2);
   border-radius: 12px;
   cursor: pointer;
   font-weight: 600;
   font-size: 14px;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 2px 8px rgba(49, 54, 71, 0.25);
+  box-shadow: 0 2px 8px rgba(42, 31, 21, 0.1);
   position: relative;
   overflow: hidden;
 }
@@ -62,24 +84,24 @@
 
 .btn-secondary {
   padding: 12px 24px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 248, 212, 0.2) 100%);
+  background: #F5F1E8;
   backdrop-filter: blur(10px);
-  color: var(--primary-dark);
-  border: 2px solid var(--primary-dark);
+  color: #2A1F15;
+  border: 1px solid rgba(42, 31, 21, 0.2);
   border-radius: 12px;
   cursor: pointer;
   font-weight: 600;
   font-size: 14px;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 2px 8px rgba(49, 54, 71, 0.1);
+  box-shadow: 0 2px 8px rgba(42, 31, 21, 0.08);
 }
 
 .btn-secondary:hover {
-  background: linear-gradient(135deg, #313647 0%, #435663 100%);
-  color: white;
-  border-color: transparent;
+  background: #E8E3D5;
+  color: #2A1F15;
+  border-color: rgba(42, 31, 21, 0.3);
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(49, 54, 71, 0.25);
+  box-shadow: 0 4px 16px rgba(42, 31, 21, 0.15);
 }
 
 .pipeline-board {
@@ -87,16 +109,42 @@
   gap: 20px;
   min-height: 600px;
   padding-bottom: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(42, 31, 21, 0.3) transparent;
+  padding-right: 10px;
+  margin-right: -10px;
+}
+
+.pipeline-board::-webkit-scrollbar {
+  height: 8px;
+}
+
+.pipeline-board::-webkit-scrollbar-track {
+  background: rgba(42, 31, 21, 0.05);
+  border-radius: 4px;
+}
+
+.pipeline-board::-webkit-scrollbar-thumb {
+  background: rgba(42, 31, 21, 0.3);
+  border-radius: 4px;
+}
+
+.pipeline-board::-webkit-scrollbar-thumb:hover {
+  background: rgba(42, 31, 21, 0.5);
 }
 
 .pipeline-column {
   min-width: 320px;
-  background: #b5b5b5;
+  background: #F5F1E8;
   border-radius: 20px;
   display: flex;
   flex-direction: column;
   max-height: 80vh;
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(93, 78, 55, 0.1);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
 }
@@ -107,7 +155,7 @@
 
 .column-header {
   padding: 22px;
-  background: #adadad;
+  background: #D9D1C0;
   border-top: 4px solid;
   border-radius: 20px 20px 0 0;
   position: sticky;
@@ -124,12 +172,12 @@
 .column-label {
   font-size: 16px;
   font-weight: 600;
-  color: var(--primary-dark);
+  color: #2A1F15;
 }
 
 .column-count {
-  background: linear-gradient(135deg, #313647 0%, #435663 100%);
-  color: white;
+  background: #E8E3D5;
+  color: #2A1F15;
   padding: 6px 14px;
   border-radius: 12px;
   font-size: 13px;
@@ -147,11 +195,11 @@
 }
 
 .candidate-card {
-  background: #c0c0c0;
+  background: #F9F7F3;
   border-radius: 16px;
   padding: 18px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(42, 31, 21, 0.1);
   cursor: move;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -177,8 +225,8 @@
   width: 45px;
   height: 45px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #A3B087, #435663);
-  color: white;
+  background: #E8E3D5;
+  color: #2A1F15;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -195,7 +243,7 @@
 .candidate-name {
   font-size: 15px;
   font-weight: 600;
-  color: var(--primary-dark);
+  color: #2A1F15;
   margin-bottom: 2px;
 }
 
@@ -238,29 +286,7 @@
   width: fit-content;
 }
 
-.candidate-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.action-btn {
-  flex: 1;
-  padding: 6px 12px;
-  background-color: var(--bg-light);
-  color: var(--primary-dark);
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 500;
-  transition: all 0.2s;
-}
-
-.action-btn:hover {
-  background-color: var(--primary-dark);
-  color: white;
-  border-color: var(--primary-dark);
-}
+/* Candidate actions now use shared ActionButtons.css */
 
 /* Responsive Design */
 @media (max-width: 1024px) {
@@ -271,13 +297,21 @@
 
 @media (max-width: 768px) {
   .pipeline-header {
-    flex-direction: column;
+    flex-direction: row;
     gap: 15px;
-    align-items: flex-start;
+    align-items: center;
+    position: sticky;
+    top: 0;
   }
   
   .pipeline-header h2 {
     font-size: 24px;
+  }
+  
+  .pipeline-actions {
+    position: sticky;
+    right: 0;
+    margin-left: auto;
   }
   
   .pipeline-column {
@@ -300,14 +334,148 @@
   
   .pipeline-column {
     min-width: 240px;
-  }
-  
-  .candidate-actions {
+}
+
+.candidate-actions {
     flex-direction: column;
-    gap: 8px;
-  }
-  
-  .action-btn {
+  gap: 8px;
+}
+
+.action-btn {
     width: 100%;
   }
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: #F5F1E8;
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid rgba(42, 31, 21, 0.1);
+}
+
+.modal-header h3 {
+  font-size: 24px;
+  color: #2A1F15;
+  font-weight: 800;
+  margin: 0;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 32px;
+  color: #2A1F15;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.modal-close:hover {
+  background: rgba(93, 78, 55, 0.1);
+}
+
+.modal-content .form-group {
+  margin-bottom: 20px;
+}
+
+.modal-content .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #2A1F15;
+  font-size: 14px;
+}
+
+.modal-content .form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid rgba(42, 31, 21, 0.1);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: white;
+  transition: border-color 0.3s;
+}
+
+.modal-content .form-group select:focus {
+  outline: none;
+  border-color: var(--primary-brown);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 2px solid rgba(93, 78, 55, 0.1);
+}
+
+.modal-actions .btn-primary,
+.modal-actions .btn-secondary {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+}
+
+.modal-actions .btn-primary {
+  background: #E8E3D5;
+  color: #2A1F15;
+  border: 1px solid rgba(42, 31, 21, 0.2);
+}
+
+.modal-actions .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(42, 31, 21, 0.15);
+  background: #E0D9C8;
+}
+
+.modal-actions .btn-secondary {
+  background: #F5F1E8;
+  color: #2A1F15;
+  border: 2px solid #D9D1C0;
+}
+
+.modal-actions .btn-secondary:hover {
+  background: #E8E3D5;
+  color: #2A1F15;
 }
